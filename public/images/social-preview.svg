@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#10172b"/>
+      <stop offset="1" stop-color="#090b14"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#61d3ff"/>
+      <stop offset="1" stop-color="#a88aff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="90" r="220" fill="#6657eb" opacity=".16"/>
+  <circle cx="200" cy="560" r="260" fill="#2199de" opacity=".13"/>
+  <rect x="82" y="82" width="70" height="70" rx="22" fill="url(#accent)"/>
+  <text x="117" y="128" fill="#08101d" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="middle">PK</text>
+  <text x="82" y="280" fill="#f3f5ff" font-family="Arial,sans-serif" font-size="68" font-weight="700">Prayash Karki</text>
+  <text x="84" y="352" fill="#9ba8c7" font-family="Arial,sans-serif" font-size="34">Web Developer &amp; BCSIT Student</text>
+  <text x="84" y="450" fill="url(#accent)" font-family="Arial,sans-serif" font-size="24">Web development | Programming | Database management</text>
+  <text x="84" y="535" fill="#78839f" font-family="Arial,sans-serif" font-size="22">prayaskarki.com.np</text>
+</svg>
