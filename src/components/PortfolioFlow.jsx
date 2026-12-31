@@ -11,7 +11,7 @@ const sections = [
   {
     id: 'home',
     Component: Hero,
-    title: 'Prayash Karki | Web Developer Portfolio in Nepal',
+    title: 'Prayash Karki | Web Developer',
     description:
       'Prayash Karki is a BCSIT student at Pokhara University and web developer in Nepal, interested in responsive websites, React, and database management.',
   },
