@@ -1,25 +1,17 @@
 import { useState } from 'react';
-import { Facebook, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
-import DiscordIcon from '../components/DiscordIcon';
+import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import PageIntro from '../components/PageIntro';
 import SEO from '../components/SEO';
-import { getSocialLinks, siteConfig } from '../data/siteConfig';
+import SocialLinks from '../components/SocialLinks';
+import { siteConfig } from '../data/siteConfig';
 
 const initialForm = { name: '', email: '', subject: '', message: '' };
-const socialIcons = {
-  GitHub: Github,
-  LinkedIn: Linkedin,
-  Facebook,
-  Discord: DiscordIcon,
-  Gmail: Mail,
-};
-
 export default function Contact({ embedded = false, headingLevel, isPageStart = false }) {
   const PageElement = embedded ? 'section' : 'main';
+  const pageHeadingLevel = headingLevel ?? (embedded ? 2 : 1);
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [isSending, setIsSending] = useState(false);
-  const socials = getSocialLinks();
 
   function updateField(event) {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -85,9 +77,9 @@ export default function Contact({ embedded = false, headingLevel, isPageStart = 
         <PageIntro
           title="Contact"
           subheading="Let's build something together."
-          subheadingLevel={embedded ? 3 : 2}
+          subheadingLevel={pageHeadingLevel + 1}
           description="Have a project, internship, or collaboration in mind? Send a message or reach me directly."
-          headingLevel={headingLevel ?? (embedded ? 2 : 1)}
+          headingLevel={pageHeadingLevel}
         />
         <section className="contact-layout">
           <div className="contact-details">
@@ -130,23 +122,7 @@ export default function Contact({ embedded = false, headingLevel, isPageStart = 
             </div>
             <div className="contact-social-block">
               <span className="eyebrow">Connect online</span>
-              <div className="contact-socials">
-                {socials.map(({ label, href }) => {
-                  const Icon = socialIcons[label];
-                  return (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={label}
-                      title={label}
-                    >
-                      <Icon size={17} />
-                    </a>
-                  );
-                })}
-              </div>
+              <SocialLinks className="contact-socials" size={17} ariaLabel="Contact social profiles" />
             </div>
           </div>
           <form

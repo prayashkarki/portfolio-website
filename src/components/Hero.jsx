@@ -28,7 +28,8 @@ export default function Hero({ embedded = false, isPageStart = false }) {
       <div className="hero-copy">
         <p className="hero-greeting">Hi, I’m</p>
         <h1 id="hero-title">{siteConfig.name}</h1>
-        <p className="hero-role" aria-label={siteConfig.role}>
+        <p className="hero-role">
+          <span className="sr-only">{siteConfig.role}</span>
           {visibleRoleCount > 0 && (
             <span key="web-developer" className="hero-role-phrase" aria-hidden="true">
               {rolePhrases[0]}
@@ -59,15 +60,24 @@ export default function Hero({ embedded = false, isPageStart = false }) {
         <div className="portrait-frame">
           <span className="portrait-fallback" aria-hidden="true">PK</span>
           {photoLoaded && (
-            <img
-              src="/images/profile.jpeg"
-              alt={`Portrait of ${siteConfig.name}`}
-              width="720"
-              height="1280"
-              fetchpriority="high"
-              decoding="async"
-              onError={() => setPhotoLoaded(false)}
-            />
+            <picture>
+              <source
+                type="image/webp"
+                srcSet="/images/profile-360.webp 360w, /images/profile-720.webp 720w"
+                sizes="(max-width: 700px) 260px, 355px"
+              />
+              <img
+                src="/images/profile-360.jpg"
+                srcSet="/images/profile-360.jpg 360w, /images/profile.jpeg 720w"
+                sizes="(max-width: 700px) 260px, 355px"
+                alt={`Portrait of ${siteConfig.name}`}
+                width="720"
+                height="1280"
+                fetchpriority="high"
+                decoding="async"
+                onError={() => setPhotoLoaded(false)}
+              />
+            </picture>
           )}
         </div>
       </div>

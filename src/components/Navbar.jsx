@@ -24,42 +24,37 @@ export default function Navbar() {
       ? '/'
       : `/${pathname.replace(/^\/+|\/+$/g, '')}/`;
     const routeLink = links.find(({ to }) => to === normalizedPath)?.to ?? '/';
-    function updateActiveLink() {
-      if (routeLink !== '/') {
-        setActiveLink(routeLink);
-        return;
-      }
+    setActiveLink(routeLink);
+    if (routeLink !== '/' || !('IntersectionObserver' in window)) return undefined;
 
-      const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
-      const activationLine = headerHeight + 18;
-      let nextLink = routeLink;
+    const observeSections = () => {
+      observer?.disconnect();
+      const activationLine = (window.matchMedia('(max-width: 700px)').matches ? 76 : 86) + 18;
+      const bottomInset = Math.max(0, window.innerHeight - activationLine - 1);
+      observer = new IntersectionObserver((entries) => {
+        const activeEntry = entries.find((entry) => entry.isIntersecting);
+        const nextLink = activeEntry?.target.dataset.route;
+        if (nextLink) setActiveLink(nextLink);
+      }, {
+        rootMargin: `-${activationLine}px 0px -${bottomInset}px 0px`,
+        threshold: 0,
+      });
 
       links.forEach(({ to }) => {
         const sectionId = to === '/' ? 'home-section' : `${to.replaceAll('/', '')}-section`;
         const section = document.getElementById(sectionId);
-
-        if (section && section.getBoundingClientRect().top <= activationLine) {
-          nextLink = to;
-        }
+        if (!section) return;
+        section.dataset.route = to;
+        observer.observe(section);
       });
+    };
 
-      setActiveLink(nextLink);
-    }
-
-    let animationFrame = 0;
-    function scheduleUpdate() {
-      window.cancelAnimationFrame(animationFrame);
-      animationFrame = window.requestAnimationFrame(updateActiveLink);
-    }
-
-    updateActiveLink();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-
+    let observer;
+    observeSections();
+    window.addEventListener('resize', observeSections);
     return () => {
-      window.cancelAnimationFrame(animationFrame);
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
+      observer?.disconnect();
+      window.removeEventListener('resize', observeSections);
     };
   }, [pathname]);
 

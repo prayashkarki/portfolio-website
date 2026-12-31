@@ -1,7 +1,7 @@
-import { ArrowUp, Facebook, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { getSocialLinks, siteConfig } from '../data/siteConfig';
-import DiscordIcon from './DiscordIcon';
+import { siteConfig } from '../data/siteConfig';
+import SocialLinks from './SocialLinks';
 
 const footerLinks = [
   { label: 'About Me', to: '/about/' },
@@ -11,17 +11,7 @@ const footerLinks = [
   { label: 'Contact', to: '/contact/' },
 ];
 
-const socialIcons = {
-  GitHub: Github,
-  LinkedIn: Linkedin,
-  Facebook,
-  Discord: DiscordIcon,
-  Gmail: Mail,
-};
-
 export default function Footer() {
-  const socials = getSocialLinks();
-
   return (
     <footer id="site-footer" className="site-footer">
       <div className="page-shell">
@@ -47,23 +37,7 @@ export default function Footer() {
             <h2>Get in touch</h2>
             <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
             <a href={`tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`}>{siteConfig.phone}</a>
-            <div className="footer-socials" aria-label="Social profiles">
-              {socials.map(({ label, href }) => {
-                const Icon = socialIcons[label];
-                return (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
-                    title={label}
-                  >
-                    <Icon size={16} />
-                  </a>
-                );
-              })}
-            </div>
+            <SocialLinks className="footer-socials" size={16} ariaLabel="Footer social profiles" />
           </div>
         </div>
         <div className="footer-bottom">

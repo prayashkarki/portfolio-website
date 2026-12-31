@@ -3,12 +3,13 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const root = process.cwd();
-const outputDirectory = join(root, 'dist');
+const outputDirectory = join(root, process.env.PORTFOLIO_OUT_DIR || 'dist');
+const serverOutputDirectory = join(root, process.env.PORTFOLIO_SERVER_OUT_DIR || 'dist-server');
 const template = (await readFile(join(outputDirectory, 'index.html'), 'utf8'))
   .replace(/<title>[\s\S]*?<\/title>/i, '')
   .replace(/<meta\s+name=["']description["'][^>]*>/i, '')
-  .replace(/<link\s+rel=["']preload["'][^>]*images\/profile\.jpeg[^>]*>/i, '');
-const serverEntry = await import(pathToFileURL(join(root, 'dist-server', 'entry-server.js')).href);
+  .replace(/<link\s+rel=["']preload["'][^>]*images\/profile(?:-\d+)?\.(?:jpg|jpeg|webp)[^>]*>/i, '');
+const serverEntry = await import(pathToFileURL(join(serverOutputDirectory, 'entry-server.js')).href);
 const routes = ['/', '/about/', '/education/', '/skills/', '/projects/', '/contact/', '/404/'];
 
 for (const route of routes) {
@@ -21,7 +22,7 @@ for (const route of routes) {
     helmet.script.toString(),
   ].filter(Boolean).join('\n    ');
   const heroImagePreload = route === '/'
-    ? '<link rel="preload" as="image" href="/images/profile.jpeg" fetchpriority="high" />'
+    ? '<link rel="preload" as="image" type="image/webp" href="/images/profile-360.webp" imagesrcset="/images/profile-360.webp 360w, /images/profile-720.webp 720w" imagesizes="(max-width: 700px) 260px, 355px" fetchpriority="high" />'
     : '';
   const html = template
     .replace('<!--app-html-->', appHtml)

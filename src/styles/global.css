@@ -17,7 +17,7 @@
   --surface-hover: #171d31;
   --text: #e9ecf7;
   --muted: #9aa4bc;
-  --subtle: #707b95;
+  --subtle: #8290aa;
   --line: rgba(173, 186, 218, 0.12);
   --line-strong: rgba(173, 186, 218, 0.2);
   --blue: #66d0ff;
@@ -37,10 +37,10 @@
   --surface-hover: #f3f5fc;
   --text: #1d2340;
   --muted: #59647e;
-  --subtle: #727d97;
+  --subtle: #66718b;
   --line: rgba(60, 74, 113, 0.12);
   --line-strong: rgba(60, 74, 113, 0.2);
-  --blue: #168fc4;
+  --blue: #11749f;
   --purple: #7956cf;
   --accent: linear-gradient(110deg, #168fc4 0%, #7956cf 100%);
   --shadow: 0 24px 70px rgba(39, 47, 85, 0.11);
@@ -48,6 +48,7 @@
 }
 
 * { box-sizing: border-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 90px; scroll-snap-type: none; }
 :root:has(.home-page-flow) { scroll-snap-type: y mandatory; }
 body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--text); background: var(--page); }
@@ -244,7 +245,6 @@ img { display: block; max-width: 100%; }
 .not-found p { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
 
 .site-footer { border-top: 1px solid var(--line); background: color-mix(in srgb, var(--page-soft) 67%, transparent); }
-.route-transition { animation: route-in .22s ease-out both; }
 .footer-main { display: grid; grid-template-columns: 1.2fr .8fr 1fr; gap: 50px; padding-block: 36px 30px; }
 .footer-intro p { max-width: 270px; margin: 13px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -260,7 +260,6 @@ img { display: block; max-width: 100%; }
 .back-top { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); font-size: 10px; transition: color .2s ease, border-color .2s ease; }
 .back-top:hover { border-color: var(--blue); color: var(--blue); }
 
-@keyframes route-in { from { opacity: .75; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes role-phrase-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes reveal-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 

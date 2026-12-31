@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-server/
+dist-lighthouse/
+dist-server-lighthouse/
 .env
 .env.local
 .DS_Store

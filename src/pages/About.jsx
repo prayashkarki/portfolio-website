@@ -35,14 +35,23 @@ export default function About({ embedded = false, headingLevel, isPageStart = fa
         <section className="about-layout">
           <div className="about-profile surface-card">
             <div className="portrait-frame about-portrait">
-              <img
-                src="/images/profile.jpeg"
-                alt={`Portrait of ${siteConfig.name}`}
-                width="720"
-                height="1280"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet="/images/profile-360.webp 360w, /images/profile-720.webp 720w"
+                  sizes="(max-width: 700px) 220px, 220px"
+                />
+                <img
+                  src="/images/profile-360.jpg"
+                  srcSet="/images/profile-360.jpg 360w, /images/profile.jpeg 720w"
+                  sizes="(max-width: 700px) 220px, 220px"
+                  alt={`Portrait of ${siteConfig.name}`}
+                  width="720"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
             <span className="eyebrow">Student · Web enthusiast</span>
             <h2>Hi, I&apos;m {siteConfig.name}.</h2>

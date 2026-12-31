@@ -16,9 +16,9 @@ export default function ProjectCard({ project }) {
       <div className="project-content">
         <h2>{project.title}</h2>
         <p>{project.description}</p>
-        <div className="tech-tags" aria-label="Technologies">
+        <div className="tech-tags" role="list" aria-label="Technologies">
           {project.technologies.map((technology) => (
-            <span key={technology}>{technology}</span>
+            <span role="listitem" key={technology}>{technology}</span>
           ))}
         </div>
       </div>

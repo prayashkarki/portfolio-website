@@ -16,7 +16,7 @@ function ScrollToTop() {
       window.requestAnimationFrame(() => {
         document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
       });
-    } else {
+    } else if (window.scrollY !== 0) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, [pathname]);
@@ -28,7 +28,7 @@ function PageRoutes() {
   const location = useLocation();
 
   return (
-    <div key={location.pathname} className="route-transition">
+    <div key={location.pathname}>
       <Routes location={location}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<PortfolioFlow startPage="about" />} />
