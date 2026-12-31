@@ -50,7 +50,7 @@
 * { box-sizing: border-box; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 90px; scroll-snap-type: none; }
-:root:has(.home-page-flow) { scroll-snap-type: y mandatory; }
+:root:has(.home-page-flow) { scroll-snap-type: y proximity; }
 body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--text); background: var(--page); }
 body::before {
   position: fixed;
@@ -282,7 +282,7 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 700px) {
   html { scroll-snap-type: none; }
-  :root:has(.home-page-flow) { scroll-snap-type: y mandatory; }
+  :root:has(.home-page-flow) { scroll-snap-type: y proximity; }
   .home-flow:not(.page-flow) > .portfolio-section { display: block; }
   .page-flow > .portfolio-section:not(.page-flow-start) { display: block; }
   .portfolio-section { min-height: max(70vh, calc(100vh - 76px)); }
