@@ -1,7 +1,7 @@
 export const education = [
   {
     qualification: 'BCSIT',
-    institution: 'Pokhara University',
+    institution: 'Medhavi college',
     location: 'Sankhamul, Kathmandu',
     status: 'Currently studying',
   },
